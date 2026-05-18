@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makyaj Puanlama Asistanı</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffb3c6 100%);
+            margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #4a4a4a;
+        }
+        .container { background-color: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; max-width: 450px; width: 90%; }
+        h1 { color: #ff4d6d; font-size: 24px; margin-bottom: 10px; }
+        p.subtitle { color: #777; font-size: 14px; margin-bottom: 25px; }
+        .upload-btn-wrapper { position: relative; overflow: hidden; display: inline-block; cursor: pointer; margin-bottom: 20px; }
+        .btn { border: 2px dashed #ff758f; color: #ff758f; background-color: white; padding: 15px 30px; border-radius: 10px; font-size: 16px; font-weight: bold; transition: all 0.3s; }
+        .upload-btn-wrapper:hover .btn { background-color: #ff758f; color: white; }
+        .upload-btn-wrapper input[type=file] { font-size: 100px; position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer; }
+        .submit-btn { background-color: #ff4d6d; color: white; border: none; padding: 12px 25px; border-radius: 8px; font-size: 16px; cursor: pointer; width: 100%; font-weight: bold; transition: background 0.2s; }
+        .submit-btn:hover { background-color: #c9184a; }
+        .result-box { margin-top: 25px; padding: 20px; background-color: #fff0f3; border-radius: 12px; border-left: 5px solid #ff4d6d; }
+        .score { font-size: 36px; font-weight: bold; color: #ff4d6d; margin: 5px 0; }
+        #file-name { display: block; margin-top: -10px; margin-bottom: 15px; font-size: 13px; color: #555; font-style: italic; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Makyaj Puanlayıcı ✨</h1>
+    <p class="subtitle">Fotoğrafını yükle, yapay zeka makyajını değerlendirsin!</p>
+    <form action="/" method="POST" enctype="multipart/form-data">
+        <div class="upload-btn-wrapper">
+            <button type="button" class="btn">📷 Bir Fotoğraf Seç</button>
+            <input type="file" name="photo" accept="image/*" required onchange="showFileName(this)">
+        </div>
+        <span id="file-name"></span>
+        <button type="submit" class="submit-btn">Makyajı Analiz Et</button>
+    </form>
+    {% if score %}
+    <div class="result-box">
+        <h3>Analiz Sonucu</h3>
+        <div class="score">{{ score }} / 10</div>
+        <p>{{ comment }}</p>
+    </div>
+    {% endif %}
+</div>
+<script>
+    function showFileName(input) {
+        var fileName = input.files[0].name;
+        document.getElementById('file-name').innerText = "Seçilen dosya: " + fileName;
+    }
+</script>
+</body>
+</html>
